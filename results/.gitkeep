@@ -1,0 +1,7 @@
+# Results directory — populated at runtime
+# Expected outputs after running all scripts:
+#   density_map.npz          — capability density map (24x16 arrays)
+#   signal_check.json        — orthogonality + ablation correlation numbers
+#   compression_summary.json — PPL comparison table
+#   wanda_importance.npy     — (24, 16) per-head Wanda importance scores
+#   ablation_results.npy     — (24, 16) per-head ablation ΔPPL values
