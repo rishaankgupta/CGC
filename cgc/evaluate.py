@@ -1,10 +1,10 @@
 """
 cgc/evaluate.py
 ---------------
-Perplexity computation on WikiText-2 test set.
+Perplexity computation on WikiText-103-Raw-v1 test set.
 
 Evaluation protocol used in CGC v1 paper (Section 5.1):
-  - Dataset: WikiText-2-raw-v1 test split
+  - Dataset: wikitext-103-raw-v1 test split
   - Sequences: 32 non-overlapping chunks of 512 tokens
   - No padding: chunks extracted from concatenated token stream
   - Batch size: 1 (to avoid any padding-related artifacts)
@@ -37,7 +37,7 @@ def load_eval_data(
         Tensor of shape (n_sequences, seq_len)
     """
     dataset = load_dataset(
-        "Salesforce/wikitext", "wikitext-2-raw-v1", split="test"
+        "Salesforce/wikitext", "wikitext-103-raw-v1", split="test"
     )
     full_text  = " ".join([
         item["text"].strip()
