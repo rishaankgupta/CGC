@@ -134,9 +134,10 @@ def collect_head_activations(
     storage = {l: {h: [] for h in range(N_HEADS)} for l in range(N_LAYERS)}
 
     def make_hook(layer_idx: int):
-        def hook_fn(module, inp, output):
-            # output[0]: (batch, seq_len, n_embd)
-            out  = output[0].detach().cpu()
+        def hook_fn(module, inp):
+            # inp[0]: (batch, seq_len, n_embd) — pre-projection head outputs
+            # This is the concatenated per-head output BEFORE c_proj mixes them
+            out = inp[0].detach().cpu()
             b, s, _ = out.shape
             acts = out.reshape(b, s, N_HEADS, HEAD_DIM)
             for h in range(N_HEADS):
@@ -146,7 +147,7 @@ def collect_head_activations(
         return hook_fn
 
     hooks = [
-        model.h[l].attn.register_forward_hook(make_hook(l))
+        model.h[l].attn.c_proj.register_forward_pre_hook(make_hook(l))
         for l in range(N_LAYERS)
     ]
 
